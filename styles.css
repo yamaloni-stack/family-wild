@@ -1,0 +1,461 @@
+/* General settings */
+:root {
+    --gold: #d4b573;
+    --cream: #f4f0e6;
+    --dark-green: #111915;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--dark-green);
+    color: var(--cream);
+    font-family: Arial, sans-serif;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Dynamic background */
+#background {
+    position: fixed;
+    inset: 0;
+    background-image: url("images/lion.jpg");
+    background-size: cover;
+    background-position: center;
+    transition: background-image 0.6s ease;
+    z-index: -2;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 15, 8, 0.85),
+            rgba(5, 15, 8, 0.15) 50%,
+            rgba(5, 15, 8, 0.75)
+        ),
+        linear-gradient(
+            0deg,
+            rgba(5, 15, 8, 0.95),
+            transparent 65%
+        );
+    z-index: -1;
+}
+
+/* Navigation */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 6%;
+    gap: 24px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 26px;
+}
+
+.leaf {
+    color: var(--gold);
+    font-size: 34px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a, nav button {
+    background: none;
+    border: none;
+    color: var(--cream);
+    font-size: 15px;
+    padding: 8px 0;
+}
+
+nav a:hover, nav button:hover {
+    color: var(--gold);
+}
+
+.audio-controls {
+    display: flex;
+    gap: 12px;
+}
+
+.audio-controls button, .arrow {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--cream);
+    border-radius: 50%;
+    color: var(--cream);
+    background: rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+}
+
+.audio-controls button:hover,
+.audio-controls button.active,
+.arrow:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: rgba(212, 181, 115, 0.2);
+}
+
+/* Hero section */
+.hero {
+    min-height: 53vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    padding: 45px 7%;
+}
+
+.intro {
+    max-width: 630px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 8px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(52px, 6vw, 100px);
+    font-weight: normal;
+    line-height: 1.02;
+    margin: 22px 0;
+}
+
+h1 span {
+    color: var(--gold);
+}
+
+.subtitle {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 23px;
+    margin-bottom: 35px;
+}
+
+.explore-button {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark-green);
+    padding: 16px 26px;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.explore-button:hover {
+    background: var(--cream);
+    transform: translateY(-3px);
+}
+
+/* Selected animal information */
+.animal-info {
+    width: 290px;
+    flex-shrink: 0;
+    padding-left: 24px;
+    border-left: 2px solid var(--gold);
+}
+
+.animal-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.animal-info h2 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.animal-info p {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.play-button {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    border-radius: 24px;
+    padding: 12px 18px;
+}
+
+.play-button:hover {
+    background: var(--gold);
+    color: var(--dark-green);
+}
+
+.keyboard-hint {
+    color: var(--gold);
+}
+
+kbd {
+    display: inline-block;
+    border: 1px solid currentColor;
+    border-radius: 5px;
+    padding: 4px 9px;
+    font-family: Arial, sans-serif;
+}
+
+/* Animal gallery */
+#animals {
+    padding: 20px 4%;
+}
+
+.gallery-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 55px 12px;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.gallery-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.arrow {
+    flex-shrink: 0;
+}
+
+#animalGallery {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.animal-card {
+    position: relative;
+    height: 210px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    background: var(--dark-green);
+    color: var(--cream);
+    padding: 0;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.animal-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.animal-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+}
+
+.animal-card:hover img {
+    transform: scale(1.08);
+}
+
+.animal-card.active {
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 20px rgba(212, 181, 115, 0.65);
+}
+
+.card-content {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 35px 5px 14px;
+    background: linear-gradient(transparent, rgba(0, 10, 4, 0.95));
+    text-align: center;
+}
+
+.card-content h3 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: normal;
+    margin: 0 0 8px;
+}
+
+/* Sound wave animation */
+.sound-wave {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 35px;
+}
+
+.sound-wave span {
+    width: 3px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--gold);
+}
+
+.sound-wave.playing span {
+    animation: wave 0.7s infinite alternate;
+}
+
+.sound-wave span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.sound-wave span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.sound-wave span:nth-child(4) {
+    animation-delay: 0.45s;
+}
+
+.sound-wave span:nth-child(5) {
+    animation-delay: 0.6s;
+}
+
+@keyframes wave {
+    from {
+        height: 5px;
+    }
+    to {
+        height: 30px;
+    }
+}
+
+/* About dialog */
+dialog {
+    width: min(90%, 460px);
+    padding: 36px;
+    background: var(--dark-green);
+    color: var(--cream);
+    border: 1px solid var(--gold);
+    border-radius: 18px;
+    line-height: 1.7;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+dialog h2 {
+    color: var(--gold);
+    font-family: Georgia, serif;
+}
+
+dialog button {
+    background: var(--gold);
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+}
+
+/* Footer */
+footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 7%;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+}
+
+/* Responsive design */
+@media (max-width: 1100px) {
+    #animalGallery {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .animal-card {
+        height: 190px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-wrap: wrap;
+        padding: 20px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 35px 7%;
+    }
+
+    .animal-info {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .eyebrow {
+        letter-spacing: 4px;
+    }
+
+    .subtitle {
+        font-size: 19px;
+    }
+
+    #animalGallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .animal-card {
+        height: 180px;
+    }
+
+    .arrow {
+        display: none;
+    }
+
+    .gallery-heading {
+        margin: 0 0 12px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}

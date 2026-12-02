@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yam Aloni Jungle</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div id="background"></div>
+    <div class="overlay"></div>
+
+    <header>
+        <a class="logo" href="#home">
+            <span class="leaf">❧</span> Yam Aloni Jungle
+        </a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#animals">Animals</a>
+            <button id="aboutButton">About</button>
+        </nav>
+
+        <div class="audio-controls">
+            <button id="musicButton" aria-label="Toggle background music">♫</button>
+            <button id="soundButton" aria-label="Toggle animal sounds">🔊</button>
+        </div>
+    </header>
+
+    <main id="home">
+
+        <section class="hero">
+            <div class="intro">
+                <p class="eyebrow">INTO THE WILD</p>
+
+                <h1>Discover<br>the <span>Jungle</span></h1>
+
+                <p class="subtitle">
+                    Don't just see the wild. Hear it.
+                </p>
+
+                <a href="#animals" class="explore-button">
+                    Explore the Animals →
+                </a>
+            </div>
+
+            <article class="animal-info">
+                <div class="animal-heading">
+                    <h2 id="animalName">Lion</h2>
+
+                    <div id="soundWave" class="sound-wave">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+
+                <p id="animalDescription">
+                    The king of the jungle. Lions are powerful,
+                    social animals known for their mighty roar.
+                </p>
+
+                <button id="playButton" class="play-button">
+                    ▶ Hear its sound
+                </button>
+
+                <p class="keyboard-hint">
+                    Press <kbd id="animalKey">L</kbd> on your keyboard
+                </p>
+            </article>
+        </section>
+
+        <section id="animals">
+            <div class="gallery-heading">
+                <p>EXPLORE THE WILD</p>
+                <span id="animalCounter">01 / 08</span>
+            </div>
+
+            <div class="gallery-wrapper">
+                <button id="previousButton" class="arrow" aria-label="Previous animal">❮</button>
+
+                <div id="animalGallery"></div>
+
+                <button id="nextButton" class="arrow" aria-label="Next animal">❯</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>An interactive wildlife experience</p>
+        <p>Designed by Yam Aloni</p>
+    </footer>
+
+    <dialog id="aboutDialog">
+        <h2>Into the Wild</h2>
+        <p>
+            Discover eight incredible animals and experience
+            their unique sounds. Select an animal or press
+            its matching keyboard key to begin your journey.
+        </p>
+        <p>Created as part of the Web Development course.</p>
+        <button id="closeAbout">Close</button>
+    </dialog>
+
+<audio id="backgroundMusic" src="sounds/jungle.mp3" autoplay loop></audio>
+<audio id="animalAudio"></audio>
+
+</body>
+</html>
